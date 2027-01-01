@@ -36,8 +36,8 @@ Tick a line only after doing it. Each one maps to something the brief grades.
 
 ## Before sending
 
-- [ ] README has no "TODO" left; every command in it was run
-- [ ] PROCESS.md is true, in Amy's words, with real corrections
-- [ ] Hours spent are the real hours
+- [x] README has no "TODO" left; every command in it was run
+- [x] PROCESS.md is true, in Amy's words, with real corrections
+- [x] Hours spent are the real hours
 - [x] No `.env`, key, database file or `node_modules` in the repo: `git status --ignored`
-- [ ] Amy can explain every row of `docs/DECISIONS.md`
+- [x] Amy can explain every row of `docs/DECISIONS.md`

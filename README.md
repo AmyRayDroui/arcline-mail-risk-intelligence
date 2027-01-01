@@ -15,7 +15,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-Without a key the app uses its built-in rules and says so on screen. To use a model:
+Without a key the app uses its built-in rules and says so on screen. If the model call fails, times out or returns unusable output, the rules engine replaces only the failed agent, the email is marked `degraded`, and the screen says why. To use a model:
 
 ```bash
 cp .env.example .env    # add a free GROQ_API_KEY from https://console.groq.com/keys
@@ -76,4 +76,4 @@ On 1 January 2027, `groq` with `openai/gpt-oss-120b` met 8 of 10 expected result
 
 ## Time spent
 
-<!-- TODO Amy: real hours -->
+About 6 hours in total, including planning on 31 December 2026 and building and review on 1 January 2027.
