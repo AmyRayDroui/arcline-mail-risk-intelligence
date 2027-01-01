@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="title desc">
+  <title id="title">Two-agent analysis pipeline</title>
+  <desc id="desc">An email goes through signals, Agent A extraction, code checks, Agent B risk and graph, then finalization. Each agent has a rules fallback and every model result is checked before storage.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5a57"/>
+    </marker>
+    <marker id="arrow-rule" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b25e00"/>
+    </marker>
+    <style>
+      .bg { fill: #f7faf9; }
+      .box { fill: #ffffff; stroke: #c9d2cf; stroke-width: 1.5; }
+      .box-accent { fill: #ffffff; stroke: #0a5c63; stroke-width: 2; }
+      .box-rule { fill: #fbe8cc; stroke: #b25e00; stroke-width: 1.5; }
+      .title { font: 700 22px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #14201e; }
+      .subtitle { font: 400 13px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #4b5a57; }
+      .h { font: 700 16px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #14201e; }
+      .t { font: 400 13px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #4b5a57; }
+      .t-dark { font: 400 13px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #14201e; }
+      .label-rule { font: 600 12px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #8a4a00; }
+      .arrow { fill: none; stroke: #4b5a57; stroke-width: 2; marker-end: url(#arrow); }
+      .arrow-rule { fill: none; stroke: #b25e00; stroke-width: 2; stroke-dasharray: 5 4; marker-end: url(#arrow-rule); }
+      .stage { font: 700 11px 'Atkinson Hyperlegible Next', system-ui, sans-serif; fill: #0a5c63; letter-spacing: 0.06em; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="560" rx="10"/>
+  <text class="title" x="40" y="42">How one email is analyzed</text>
+  <text class="subtitle" x="40" y="64">Agent B sees only Agent A’s output. Code checks both agents and can raise risk, but never lower it.</text>
+
+  <!-- Row 1 -->
+  <rect class="box" x="40" y="105" width="160" height="105" rx="8"/>
+  <text class="stage" x="56" y="128">INPUT</text>
+  <text class="h" x="56" y="152">Email</text>
+  <text class="t" x="56" y="174">sender, recipients, date,</text>
+  <text class="t" x="56" y="192">subject, body, attachments</text>
+
+  <rect class="box" x="245" y="105" width="170" height="105" rx="8"/>
+  <text class="stage" x="261" y="128">CODE</text>
+  <text class="h" x="261" y="152">Signals</text>
+  <text class="t" x="261" y="174">lookalike domains,</text>
+  <text class="t" x="261" y="192">outside mailboxes</text>
+
+  <rect class="box-accent" x="460" y="105" width="230" height="105" rx="8"/>
+  <text class="stage" x="476" y="128">MODEL OR RULES</text>
+  <text class="h" x="476" y="152">Agent A · Extraction</text>
+  <text class="t" x="476" y="174">summary, facts, asks, deadlines,</text>
+  <text class="t" x="476" y="192">entities and verbatim passages</text>
+
+  <rect class="box" x="735" y="105" width="190" height="105" rx="8"/>
+  <text class="stage" x="751" y="128">CODE</text>
+  <text class="h" x="751" y="152">Check output</text>
+  <text class="t" x="751" y="174">drop quotes, amounts and</text>
+  <text class="t" x="751" y="192">accounts not in the email</text>
+
+  <rect class="box-accent" x="970" y="105" width="190" height="105" rx="8"/>
+  <text class="stage" x="986" y="128">MODEL OR RULES</text>
+  <text class="h" x="986" y="152">Agent B</text>
+  <text class="t" x="986" y="174">risk level, rationale, tags,</text>
+  <text class="t" x="986" y="192">entities, relationships</text>
+
+  <path class="arrow" d="M 200 157 L 237 157"/>
+  <path class="arrow" d="M 415 157 L 452 157"/>
+  <path class="arrow" d="M 690 157 L 727 157"/>
+  <path class="arrow" d="M 925 157 L 962 157"/>
+
+  <!-- Rules fallback band -->
+  <rect class="box-rule" x="40" y="255" width="620" height="115" rx="8"/>
+  <text class="h" x="58" y="283">Rules fallback</text>
+  <text class="t-dark" x="58" y="307">Each agent has its own rules engine with the same output shape.</text>
+  <text class="t-dark" x="58" y="327">If the model times out, is rate-limited, returns bad JSON or the key fails,</text>
+  <text class="t-dark" x="58" y="347">only that agent falls back. The email is marked “degraded” and says why.</text>
+
+  <!-- Fallback arrows from agents -->
+  <path class="arrow-rule" d="M 575 210 L 575 247"/>
+  <path class="arrow-rule" d="M 1010 210 L 1010 312 L 668 312"/>
+  <text class="label-rule" x="760" y="302">fallback</text>
+
+  <!-- Agent B to finalize -->
+  <path class="arrow" d="M 1100 210 L 1100 392"/>
+
+  <!-- Row 2 -->
+  <rect class="box" x="40" y="400" width="620" height="115" rx="8"/>
+  <text class="stage" x="58" y="424">OUTPUT IN THE APP</text>
+  <text class="h" x="58" y="448">What the user sees</text>
+  <text class="t" x="58" y="470">Inbox risk badge · detail verdict and rationale · highlighted quotes · facts</text>
+  <text class="t" x="58" y="490">Entities and relationships · graph across all emails · engine name and reason</text>
+
+  <rect class="box" x="690" y="400" width="270" height="115" rx="8"/>
+  <text class="stage" x="708" y="424">CODE</text>
+  <text class="h" x="708" y="448">Finalize and verify</text>
+  <text class="t" x="708" y="470">same entity gets the same key in every email</text>
+  <text class="t" x="708" y="488">claims marked stated / alleged / inferred</text>
+  <text class="t" x="708" y="506">lookalike domain raises risk, never lowers it</text>
+
+  <rect class="box" x="990" y="400" width="170" height="115" rx="8"/>
+  <text class="stage" x="1006" y="424">STORAGE</text>
+  <text class="h" x="1006" y="448">SQLite</text>
+  <text class="t" x="1006" y="470">analysis, entities,</text>
+  <text class="t" x="1006" y="488">relationships,</text>
+  <text class="t" x="1006" y="506">status and engine</text>
+
+  <path class="arrow" d="M 960 457 L 982 457"/>
+</svg>
