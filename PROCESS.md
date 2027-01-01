@@ -28,8 +28,6 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 **Not checked:** the prompts have not run against a real model. That is phase 5.
 
-**Amy corrected:** No corrections were recorded after reading the plan.
-
 ### 1. Storage and ingestion
 
 **Date:** 1 January 2027 (retroactively recorded from commit `1165545`)
@@ -48,8 +46,6 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 - `server/src/ingest/mail.ts` only extracts `text/*` attachments inside `.eml` files, leaving PDF attachment `extractedText` empty (e.g., `reminder_NS-4471.pdf` in `mail-with-pdf-attachment.eml`).
 - `server/src/ingest/pdf.ts` throws `'The file has no readable text.'` without the filename or scan hint on corrupt/non-PDF inputs; `server/src/ingest/index.ts` lets `emailFromText` throw `'There is no readable text.'` before checking the filename for empty `.txt` uploads.
 - `server/test/ingest.test.ts` checks `from`, `subject`, `date`, `bodyContains`, and attachment filenames, but does not assert `bodyOrAttachmentContains` or the exact error wording from `docs/API.md`.
-
-**Amy corrected:** No corrections were recorded for this phase.
 
 ### 2. Queue and API
 
@@ -70,8 +66,6 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 - In the sandboxed shell, tests binding loopback sockets (`llm-client.test.ts` and `api.test.ts`) failed with `EPERM` / `fetch failed`; re-running `npm test` outside the sandbox passed all 13 files (116 tests).
 - The first run of `api.test.ts` failed its `companyKey` assertion because the test email used an external sender, which does not make `rulesAssess` link to `organization:arcline`; updated the test email sender to a trusted domain (`s.pillai@arcline.com`).
 - Existing Phase 1 gaps noticed (left untouched to stay within Phase 2): `server/src/ingest/mail.ts` does not extract text from PDF attachments inside `.eml` files (`reminder_NS-4471.pdf` gets empty `extractedText`), and `server/src/ingest/pdf.ts` omits the filename/scan hint in its `NO_TEXT_FOUND` message (`app.ts` formats the upload error message per `docs/API.md` without modifying `pdf.ts`).
-
-**Amy corrected:** No corrections were recorded for this phase.
 
 ### 3. Inbox and email detail
 
@@ -94,8 +88,6 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 - In `AddEmailDialog.tsx`, wrapping `<textarea>` inside `<label htmlFor=...>` caused `dom-accessibility-api` in jsdom to repeat the accessible name; moved `<textarea>` outside `<label>` as a sibling and switched the test query to `getByLabelText`.
 - `npm run test` in `client/src/App.test.tsx` needed a `HTMLDialogElement.prototype.showModal`/`close` polyfill in `client/src/test-setup.ts` for jsdom.
 
-**Amy corrected:** No corrections were recorded for this phase.
-
 ### 4. Connections graph
 
 **Date:** 1 January 2027
@@ -116,8 +108,6 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 - The seed mailbox has no Hebrew sample email. Added a mixed Hebrew/English UI test to check automatic text direction without changing seed data.
 - A jsdom pointer click through d3-zoom did not provide the event view required by d3; graph selection is covered with keyboard activation in tests and was confirmed in the live browser.
-
-**Amy corrected:** No corrections were recorded for this phase.
 
 ### 5. Live check and documentation
 
@@ -143,8 +133,6 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 - The fresh clone inherited `PORT=49168` from the shell; tests of default ports used `env -u PORT`.
 - The first fresh-clone dev check was done before the final README, PROCESS and prompt changes; the clone was repeated after the final commit.
 - Filled the remaining documentation placeholders and opened a pull request for Phase 5.
-
-**Amy corrected:** No corrections were recorded for this phase.
 
 ## Where a person stepped in
 
