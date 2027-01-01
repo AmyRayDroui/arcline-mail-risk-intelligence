@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 970" width="1400" height="970" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">Mail Risk Intelligence system architecture</title>
+  <desc id="archDesc">Inputs go through ingestion into a queue. A two-agent analysis pipeline uses an optional model provider, writes to SQLite, and serves an Express API and React UI.</desc>
+  <defs>
+    <marker id="archArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#4b5a57"/>
+    </marker>
+    <marker id="archArrowOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b25e00"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .bg { fill: #f7faf9; }
+      .box { fill: #ffffff; stroke: #c9d2cf; stroke-width: 1.5; }
+      .box-accent { fill: #ffffff; stroke: #0a5c63; stroke-width: 2; }
+      .box-soft { fill: #f3f6f5; stroke: #c9d2cf; stroke-width: 1.5; }
+      .box-rule { fill: #fbe8cc; stroke: #b25e00; stroke-width: 1.5; }
+      .title { font-size: 26px; font-weight: 700; fill: #14201e; }
+      .subtitle { font-size: 15px; fill: #4b5a57; }
+      .h { font-size: 17px; font-weight: 700; fill: #14201e; }
+      .h-small { font-size: 15px; font-weight: 700; fill: #14201e; }
+      .t { font-size: 14px; fill: #4b5a57; }
+      .t-dark { font-size: 14px; fill: #14201e; }
+      .label { font-size: 12px; font-weight: 700; fill: #4b5a57; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="970" rx="10"/>
+  <text class="title" x="40" y="48">System architecture</text>
+  <text class="subtitle" x="40" y="76">One pipeline for seed email, pasted text and uploaded files. The model is optional; built-in rules keep the app working.</text>
+
+  <!-- Row 1 -->
+  <rect class="box" x="40" y="120" width="280" height="150" rx="10"/>
+  <text class="h" x="64" y="156">Inputs</text>
+  <text class="t" x="64" y="186">Seed mailbox</text>
+  <text class="t" x="64" y="208">Pasted email text</text>
+  <text class="t" x="64" y="230">.txt · .eml · .pdf</text>
+  <text class="t" x="64" y="252">Up to 5 MB</text>
+
+  <rect class="box" x="370" y="120" width="320" height="150" rx="10"/>
+  <text class="h" x="394" y="156">Ingest</text>
+  <text class="t" x="394" y="186">Normalise to Email</text>
+  <text class="t" x="394" y="208">SHA-256 duplicate check</text>
+  <text class="t" x="394" y="230">Reject bad or scanned files</text>
+  <text class="t" x="394" y="252">with a clear message</text>
+
+  <rect class="box-accent" x="740" y="120" width="300" height="150" rx="10"/>
+  <text class="h" x="764" y="156">Queue</text>
+  <text class="t" x="764" y="186">One email at a time</text>
+  <text class="t" x="764" y="208">User-added first</text>
+  <text class="t" x="764" y="230">30 s gap on free tier</text>
+  <text class="t" x="764" y="252">Resumes after restart</text>
+
+  <rect class="box" x="1090" y="120" width="270" height="150" rx="10"/>
+  <text class="h-small" x="1114" y="156">Model provider (optional)</text>
+  <text class="t" x="1114" y="186">One client: Groq · Gemini</text>
+  <text class="t" x="1114" y="208">or Ollama</text>
+  <text class="t" x="1114" y="230">JSON schema · retries</text>
+  <text class="t" x="1114" y="252">timeout · one repair</text>
+
+  <path d="M 320 195 L 362 195" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <path d="M 690 195 L 732 195" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <path d="M 890 270 L 890 322" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <path d="M 1225 270 L 1225 322" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <text class="label" x="902" y="304">next email</text>
+  <text class="label" x="1237" y="304">model calls</text>
+
+  <!-- Pipeline -->
+  <rect class="box-soft" x="40" y="330" width="1320" height="260" rx="10"/>
+  <text class="h" x="70" y="366">Analysis pipeline</text>
+  <text class="t" x="230" y="366">Agent B sees only Agent A's output.</text>
+
+  <rect class="box" x="70" y="390" width="290" height="150" rx="8"/>
+  <text class="h-small" x="94" y="426">Agent A · Extraction</text>
+  <text class="t" x="94" y="456">Summary, facts, dates</text>
+  <text class="t" x="94" y="478">Amounts, accounts, asks</text>
+  <text class="t" x="94" y="500">Verbatim passages</text>
+
+  <rect class="box" x="400" y="390" width="290" height="150" rx="8"/>
+  <text class="h-small" x="424" y="426">Code checks</text>
+  <text class="t" x="424" y="456">Quotes and amounts</text>
+  <text class="t" x="424" y="478">must exist in the email</text>
+  <text class="t" x="424" y="500">Lookalike domains flagged</text>
+
+  <rect class="box" x="730" y="390" width="290" height="150" rx="8"/>
+  <text class="h-small" x="754" y="426">Agent B · Risk &amp; graph</text>
+  <text class="t" x="754" y="456">Risk level, rationale, tags</text>
+  <text class="t" x="754" y="478">Entities and relationships</text>
+  <text class="t" x="754" y="500">Claims marked stated or alleged</text>
+
+  <rect class="box" x="1060" y="390" width="270" height="150" rx="8"/>
+  <text class="h-small" x="1084" y="426">Finalize</text>
+  <text class="t" x="1084" y="456">Same entity, same key</text>
+  <text class="t" x="1084" y="478">Stated · alleged · inferred</text>
+  <text class="t" x="1084" y="500">Risk can rise, never fall</text>
+
+  <path d="M 360 465 L 392 465" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <path d="M 690 465 L 722 465" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <path d="M 1020 465 L 1052 465" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+
+  <!-- Rules fallback -->
+  <rect class="box-rule" x="40" y="625" width="940" height="120" rx="10"/>
+  <text class="h" x="70" y="662">Rules fallback</text>
+  <text class="t-dark" x="70" y="690">Each agent has its own rules engine with the same output shape.</text>
+  <text class="t-dark" x="70" y="714">If the model fails, only that agent falls back. The email is marked degraded and gives the reason.</text>
+
+  <path d="M 215 540 L 215 617" fill="none" stroke="#b25e00" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#archArrowOrange)"/>
+  <path d="M 875 540 L 875 617" fill="none" stroke="#b25e00" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#archArrowOrange)"/>
+
+  <!-- Finalize to storage -->
+  <path d="M 1195 540 L 1195 772" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <text class="label" x="1207" y="620">save result</text>
+
+  <!-- Row 3 -->
+  <rect class="box-accent" x="40" y="780" width="420" height="140" rx="10"/>
+  <text class="h" x="64" y="816">React UI</text>
+  <text class="t" x="64" y="846">Inbox · email detail · add email</text>
+  <text class="t" x="64" y="868">Connections graph · list view</text>
+  <text class="t" x="64" y="890">Keyboard use · dark mode</text>
+
+  <rect class="box" x="520" y="780" width="420" height="140" rx="10"/>
+  <text class="h" x="544" y="816">Express API</text>
+  <text class="t" x="544" y="846">GET emails, detail and graph</text>
+  <text class="t" x="544" y="868">POST paste, upload, reanalyze</text>
+  <text class="t" x="544" y="890">Paste or upload calls ingest</text>
+
+  <rect class="box" x="1000" y="780" width="360" height="140" rx="10"/>
+  <text class="h" x="1024" y="816">SQLite</text>
+  <text class="t" x="1024" y="846">emails · analyses</text>
+  <text class="t" x="1024" y="868">entities · relationships</text>
+  <text class="t" x="1024" y="890">Graph views for nodes and edges</text>
+
+  <path d="M 1000 850 L 948 850" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <path d="M 520 850 L 468 850" fill="none" stroke="#4b5a57" stroke-width="2" marker-end="url(#archArrow)"/>
+  <text class="label" x="958" y="838">read</text>
+  <text class="label" x="478" y="838">JSON</text>
+</svg>
