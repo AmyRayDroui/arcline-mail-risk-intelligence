@@ -121,6 +121,30 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 ### 5. Live check and documentation
 
+**Date:** 1 January 2027
+
+**Prompt:** Implement Phase 5 (live-model check, real run, README, PROCESS, checklist, fresh clone).
+
+**Done without help:**
+
+- Found the key in `.env.local` (not `.env`, which the server scripts read), copied it to `.env`, and added `.env.local` to `.gitignore`.
+- Ran `npm run eval -- --only E001,E004,E010` (1 of 3 met), then the full evaluation. The first full run hit the foreground timeout after E009. With two edits to `server/src/pipeline/prompts.ts`, the complete full run met 8 of 10 expectations with `groq openai/gpt-oss-120b`. Edits clarified risk levels and tags for misconduct reports, veiled threats, credential requests and evidence destruction, and asked for separate routing-number and invoice-reference entities plus `discloses_to` relationships. No seed names were added and `data/golden_expectations.json` was not changed.
+- Remaining two mismatches, explained not patched: E001 missed the `secrecy-request` tag and E005 missed the `evidence-destruction` tag, although the E005 rationale itself says the message asked to be deleted. Both passed in the earlier run with the same prompts, so tag selection varies between calls.
+- Real run: moved `data/mailbox.db` aside, started the built app, and watched the ten seed emails finish with `pending: 0`. The engine named `openai/gpt-oss-120b`. The first server process was stopped by SIGTERM when its shell ended; restarted it in the background, and E010 had already finished. All ten completed.
+- Restart check: `completedAt` values in the database did not change and the log showed no new model calls. The page recovered after reload from a server-stopped error.
+- Wrong-key check: set a wrong `GROQ_API_KEY`, restarted, and analyzed E004 again. The API marked it `degraded`, the engine note became unavailable with reason `Provider rejected the API key`, and the screen showed "Provider rejected the API key, so built-in rules judged the risk. Check this one yourself or analyze it again." and "Read by the built-in rules because Provider rejected the API key."
+- Network-failure check: pointed `LLM_BASE_URL` at an unreachable local address and reanalyzed E009. It ended `degraded` with `fetch failed`, and the queue returned to `pending: 0`.
+- Added `docs/screenshots/detail.png` and `docs/screenshots/graph.png`; screenshots were taken at a 1200px viewport because the capture cropped a wider window. Replaced README TODOs except "Time spent". Ran typecheck, tests (132 passed), build, contrast check, rules evaluation (10 of 10) and fresh-clone checks in `/tmp/mri-fresh` without `.env`.
+
+**What went wrong / noticed:**
+
+- The key file did not match the path the app reads; `.env.local` was present and `.env` was missing.
+- Tag output from the model was not fully stable across identical runs, so the fixed expectations cannot all be met every time.
+- The fresh clone inherited `PORT=49168` from the shell; tests of default ports used `env -u PORT`.
+- The first fresh-clone dev check was done before the final README, PROCESS and prompt changes; the clone was repeated after the final commit.
+
+**Amy corrected:** <!-- Amy: fill in -->
+
 ## Where a person stepped in
 
 <!-- Amy: the two or three corrections that mattered most, with the prompt you used -->

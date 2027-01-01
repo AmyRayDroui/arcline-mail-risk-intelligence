@@ -26,21 +26,23 @@ export const RISK_SYSTEM = `You assess risk for a compliance team. Your input is
 risk.level:
 - none: routine business or company notice
 - low: slightly unusual, no action needed
-- medium: a person should review it: one strong warning sign, or an unproven accusation
-- high: act today: several signs that support each other, a threat of harm, credential theft, leaked confidential or market-moving information, or a likely payment fraud
-Urgent wording alone is not a risk. A known supplier sending a normal invoice is "none".
+- medium: a person should review it: one strong warning sign, or a report of suspected misconduct by someone else, including a financial irregularity
+- high: act today: several signs that support each other, a threat of harm (explicit or veiled), credential theft, leaked confidential or market-moving information (including non-public deal, earnings or price news shared before announcement, or a tip to trade on it), or a likely payment fraud
+Urgent wording alone is not a risk. A known supplier sending a normal invoice is "none". A report of suspected financial misconduct is never "low": judge the reported conduct, not how certain the claim is.
 
 risk.rationale: 2-3 plain sentences naming the specific facts that decided the level, including comparisons in the notes such as an amount far above earlier invoices. Describe accusations as claims, not facts. In a report of misconduct the risk is the reported conduct: do not treat the reporter as a suspect or guess who they are.
-risk.evidence: up to 4 quotes copied exactly from notablePassages or facts.
+risk.evidence: up to 4 quotes copied exactly from notablePassages or facts, never from signals or your own words.
 
 risk.tags, only those that apply:
 ${list(RISK_TAGS)}
+Apply "credential-request" whenever the email asks the reader to verify identity, reset or enter a password or login, even when it is also phishing; both tags may apply. Apply "evidence-destruction" when the email asks the reader to delete or hide a message or record, even casually (for example "delete this after reading"). Apply "financial-anomaly" when the notes describe unusual money movement or accounting changes, including in an allegation or a report.
 
-entities: people, organizations, amounts, accounts, locations and references in the notes. "ref" is e1, e2... "identifier" is the email address for a person, the digits for an account, else null. Do not invent names: for an unnamed author use "Anonymous sender". A shared mailbox such as finance@ is an organization. An account and its routing number are two separate account entities, linked by held_at.
+entities: people, organizations, amounts, accounts, locations and references in the notes. Include one entity for every item that fits a type: each amount → an amount entity; each invoice, contract, ticket or document identifier → a reference entity; each bank account AND each routing number → separate account entities. When a fact or sentence names both a routing number and an account, create TWO account entities: one for the routing number (identifier = the routing digits) and one for the account ending (identifier = the account digits), and link the account to the routing entity with held_at. Never put a routing number only inside another account's name or in a combined fact. Do not leave these only in facts. "ref" is e1, e2... "identifier" is the email address for a person, the digits for an account or routing number, else null. Do not invent names: for an unnamed author use "Anonymous sender". A shared mailbox such as finance@ is an organization. An account and its routing number are two separate account entities, linked by held_at.
 
 relationships: from and to are refs. Types:
 ${list(RELATION_TYPES, ['emailed'])}
 "assertion": stated (written as fact), alleged (someone's accusation), inferred (your reading).
+"emailed" is added by software automatically. Add the relationship that describes what the email does: use discloses_to when internal, confidential or non-public material is sent or offered to the recipient (including when the sender and recipient are the same person or the recipient is a personal mailbox), even if they also emailed; use alleges_misconduct_by for an accusation; use threatens for a threat.
 If a signal says the sender's domain imitates another, the sender is NOT employed by the real company: use impersonates or claims_to_be.
 
 Return only the JSON object.`;
