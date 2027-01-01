@@ -1,0 +1,94 @@
+.dialog {
+  width: min(560px, calc(100vw - var(--s5)));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--s5);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.form {
+  display: grid;
+  gap: var(--s4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.title {
+  font-size: var(--text-l);
+  color: var(--ink);
+}
+
+.label {
+  display: grid;
+  gap: var(--s1);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.textarea {
+  min-height: calc(var(--s7) * 3);
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  padding: var(--s3);
+  font-weight: 400;
+  resize: vertical;
+}
+
+.dropzone {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s2);
+  justify-items: start;
+}
+
+.dropActive {
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.hint {
+  font-size: var(--text-s);
+  color: var(--ink-2);
+}
+
+.fileInput {
+  display: none;
+}
+
+.selectedFile {
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.errorBox {
+  border-left: var(--s1) solid var(--high);
+  padding-left: var(--s3);
+  display: grid;
+  gap: var(--s2);
+  justify-items: start;
+  color: var(--ink);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}

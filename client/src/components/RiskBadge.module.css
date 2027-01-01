@@ -1,0 +1,66 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius);
+  font-size: var(--text-s);
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.bars {
+  width: var(--s4);
+  height: var(--s4);
+  flex-shrink: 0;
+}
+
+.barsLarge {
+  width: var(--s5);
+  height: var(--s5);
+  flex-shrink: 0;
+}
+
+.off {
+  opacity: 0.28;
+}
+
+.badge[data-level='high'] {
+  background: var(--high-bg);
+}
+
+.badge[data-level='medium'] {
+  background: var(--medium-bg);
+}
+
+.badge[data-level='low'] {
+  background: var(--low-bg);
+}
+
+.badge[data-level='none'] {
+  background: var(--none-bg);
+}
+
+.barHigh {
+  fill: var(--high);
+}
+
+.barMedium {
+  fill: var(--medium);
+}
+
+.barLow {
+  fill: var(--low);
+}
+
+.barNone {
+  fill: var(--none);
+}
+
+.pending {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+  font-weight: 600;
+  white-space: nowrap;
+}
