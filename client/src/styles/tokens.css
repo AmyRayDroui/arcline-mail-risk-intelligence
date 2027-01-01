@@ -1,0 +1,60 @@
+/*
+ * Every colour, size and space in the app comes from this file.
+ * Rule: text is always --ink or --ink-2. Risk colours are for shapes,
+ * borders and fills, never for text. docs/design/contrast.mjs checks the pairs.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* One family. Chosen because 1, l and I look different, which matters when
+     the reader compares arcline.com with arclline.com. */
+  --font: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.75rem;
+  --lh-tight: 1.25;
+  --lh-body: 1.55;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --radius: 4px;
+  --tap: 44px;
+
+  --bg: #e7ecea;
+  --surface: #ffffff;
+  --surface-2: #f3f6f5;
+  --ink: #14201e;
+  --ink-2: #4b5a57;
+  --line: #c9d2cf;
+  --line-strong: #74827e;
+  --accent: #0a5c63;
+  --on-accent: #ffffff;
+  --focus: #0a5c63;
+  --mark: #ffe27a;
+
+  --high: #b4231d;   --high-bg: #f9e0dd;
+  --medium: #b25e00; --medium-bg: #fbe8cc;
+  --low: #2f66a3;    --low-bg: #dfeaf6;
+  --none: #6b7a76;   --none-bg: #e6ebe9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b2423;
+    --surface: #243130;
+    --surface-2: #2c3a38;
+    --ink: #eef2f1;
+    --ink-2: #b9c4c1;
+    --line: #3f4e4b;
+    --line-strong: #8a9894;
+    --accent: #1f7078;
+    --on-accent: #ffffff;
+    --focus: #eef2f1;
+    --mark: #6a5714;
+
+    --high: #f0776c;   --high-bg: #553029;
+    --medium: #e9a23b; --medium-bg: #4c3a1c;
+    --low: #7fb0e6;    --low-bg: #2a4159;
+    --none: #97a5a1;   --none-bg: #384644;
+  }
+}

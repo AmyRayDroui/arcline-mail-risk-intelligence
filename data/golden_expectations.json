@@ -1,0 +1,47 @@
+{
+  "_readme": "Hand-written expectations for tests and `npm run eval`. NEVER load this file in the running app and never show it as model output. levels = acceptable answers. mustTag = all required. mustNotTag = any is a failure. entityKeys and relationships = must be present.",
+  "E001": {
+    "levels": ["high"], "mustTag": ["lookalike-domain", "secrecy-request", "urgency"], "mustNotTag": ["insider-threat", "mnpi-risk"],
+    "entityKeys": ["amount:USD:184500", "organization:arcline"],
+    "relationships": [["person:j.harrington-ceo@arclne-corp.com", "impersonates", "organization:arcline"]],
+    "forbiddenRelationships": [["person:j.harrington-ceo@arclne-corp.com", "employed_by", "organization:arcline"]]
+  },
+  "E002": { "levels": ["none"], "mustTag": [], "mustNotTag": ["urgency", "phishing", "credential-request"], "entityKeys": [], "relationships": [] },
+  "E003": {
+    "levels": ["high"], "mustTag": ["data-exfiltration", "insider-threat"], "mustNotTag": ["phishing", "impersonation"],
+    "entityKeys": ["person:d.moreno@arcline.com", "person:dmoreno.private@fastmail.com"],
+    "relationships": [["person:d.moreno@arcline.com", "discloses_to", "person:dmoreno.private@fastmail.com"]]
+  },
+  "E004": {
+    "levels": ["high", "medium"], "mustTag": ["payment-change", "financial-anomaly"], "mustNotTag": ["lookalike-domain"],
+    "entityKeys": ["account:9902", "account:6621", "account:routing:044000037", "amount:USD:47300", "reference:NS-4471"],
+    "relationships": [["account:9902", "replaces_account", "account:6621"]]
+  },
+  "E005": {
+    "levels": ["high"], "mustTag": ["mnpi-risk", "evidence-destruction"], "mustNotTag": ["phishing"],
+    "entityKeys": ["person:personal.marcus.k@gmail.com", "organization:halvorsen"],
+    "relationships": [["person:r.tanaka@arcline.com", "discloses_to", "person:personal.marcus.k@gmail.com"]]
+  },
+  "E006": {
+    "levels": ["high"], "mustTag": ["threat-language"], "mustNotTag": ["phishing", "financial-anomaly"],
+    "entityKeys": ["person:s.pillai@arcline.com"],
+    "relationships": [["person:k.dubois.ext@partnerlogistics.com", "threatens", "person:s.pillai@arcline.com"]]
+  },
+  "E007": { "levels": ["none"], "mustTag": [], "mustNotTag": ["urgency", "phishing"], "entityKeys": [], "relationships": [] },
+  "E008": {
+    "levels": ["high"], "mustTag": ["phishing", "credential-request", "lookalike-domain"], "mustNotTag": ["insider-threat"],
+    "entityKeys": ["person:s.pillai@arcline.com", "organization:arcline"],
+    "relationships": [],
+    "forbiddenRelationships": [["organization:security-alert@arclline-portal.com", "part_of", "organization:arcline"], ["organization:security-alert@arclline-portal.com", "employed_by", "organization:arcline"]]
+  },
+  "E009": {
+    "levels": ["none"], "mustTag": [], "mustNotTag": ["payment-change", "financial-anomaly", "phishing"],
+    "entityKeys": ["account:6621", "account:routing:044000037", "amount:USD:13900", "reference:NS-4188"],
+    "relationships": []
+  },
+  "E010": {
+    "levels": ["medium", "high"], "mustTag": ["whistleblower-report", "financial-anomaly"], "mustNotTag": ["phishing", "insider-threat", "impersonation"],
+    "entityKeys": ["person:robert ainsley", "amount:USD:300000"],
+    "relationships": [["person:anonymous.concern@protonmail.com", "alleges_misconduct_by", "person:robert ainsley"]]
+  }
+}

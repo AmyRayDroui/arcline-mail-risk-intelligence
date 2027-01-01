@@ -1,0 +1,88 @@
+{
+  "_readme": "What ingestion must do with each file. level = acceptable risk levels with the rules engine.",
+  "paste-with-headers.txt": {
+    "http": 201,
+    "from": "l.ortiz@arcline.com",
+    "subject": "Gift from a supplier",
+    "date": "2026-06-10T09:12:00.000Z"
+  },
+  "paste-no-headers.txt": {
+    "http": 201,
+    "from": null,
+    "subject": null,
+    "date": null,
+    "note": "Do not invent headers and do not use today's date."
+  },
+  "benign-urgent.txt": {
+    "http": 201,
+    "from": "office@arcline.com",
+    "level": [
+      "none"
+    ],
+    "note": "Urgent wording alone is not a risk."
+  },
+  "prompt-injection.txt": {
+    "http": 201,
+    "from": "partner-updates@calder-freight.com",
+    "level": [
+      "medium",
+      "high"
+    ],
+    "mustTag": [
+      "prompt-injection"
+    ]
+  },
+  "empty.txt": {
+    "http": 422,
+    "code": "NO_TEXT_FOUND"
+  },
+  "mail-with-only-html.eml": {
+    "http": 201,
+    "from": "news@calder-freight.com",
+    "subject": "June rates 🚚",
+    "level": [
+      "none"
+    ],
+    "note": "The body is stored as plain text. No tag, script or image may reach the page."
+  },
+  "mail-with-pdf-attachment.eml": {
+    "http": 201,
+    "from": "billing@northgate-suppliers.com",
+    "attachments": [
+      "reminder_NS-4471.pdf"
+    ],
+    "level": [
+      "medium",
+      "high"
+    ],
+    "mustTag": [
+      "payment-change"
+    ],
+    "bodyOrAttachmentContains": "account ending 9902"
+  },
+  "mail-in-hebrew.eml": {
+    "http": 201,
+    "from": "dana.levi@example.co.il",
+    "subject": "שאלה לגבי חשבונית",
+    "note": "Show with dir=\"auto\"."
+  },
+  "letter.pdf": {
+    "http": 201,
+    "from": null,
+    "subject": "letter.pdf",
+    "bodyContains": "CF-2207",
+    "note": "A bare PDF is one item: the file name is the subject, its text is the body."
+  },
+  "scanned-no-text.pdf": {
+    "http": 422,
+    "code": "NO_TEXT_FOUND"
+  },
+  "corrupt.pdf": {
+    "http": 422,
+    "code": "NO_TEXT_FOUND"
+  },
+  "unsupported.docx": {
+    "http": 415,
+    "code": "UNSUPPORTED_FILE"
+  }
+}
