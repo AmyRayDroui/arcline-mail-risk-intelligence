@@ -98,6 +98,27 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 ### 4. Connections graph
 
+**Date:** 1 January 2027
+
+**Prompt:** Implement Phase 4 (connections graph, accessibility and small screens), review the whole app, and verify routing number `044000037` shows both Northgate accounts.
+
+**Done without help:**
+
+- Added `client/src/features/connections/layout.ts` with deterministic d3-force layout, cloned graph inputs, collision spacing, and support for prior positions. Added a captured seed graph fixture and tests for stable positions, non-overlap, input immutability, and retained positions.
+- Replaced the Connections placeholder with the React SVG graph, d3-zoom lifecycle and direct transform updates, zoom controls, legend, selected-node panel, relationship and email links, hide-company filtering, URL-backed `?node=` selection, Escape clearing, and list view. Added loading, error/retry, and empty states.
+- Added responsive Connections styles and adjusted app focus behavior, skip-link targeting, email detail focus, reduced-motion note scrolling, and automatic text direction for mixed Hebrew/English content.
+- Added Connections route tests for routing-number selection and both account relationships/email links, Escape, hidden company edges, URL loading, keyboard list selection, and graph states. Extended app accessibility tests for skip link, filters, dialog, notes, reduced motion, and mixed Hebrew/English text.
+- Reviewed Inbox, email detail, and Connections at 360, 768, 1024, and 1440 CSS pixels in the browser. Each had no horizontal overflow. At 360px, Connections keeps the graph and controls within the viewport and offers list view; dark mode was checked. The 360px layout also exercises the narrow viewport produced by 200% zoom on a 720px-wide display.
+- Confirmed the live graph selection for `account:routing:044000037` lists account endings 6621 and 9902 and links to emails `NS-4471` and `NS-4188`.
+- Ran `npm run typecheck && npm test && npm run build`: typecheck passed, all 15 test files and 132 tests passed, and Vite production build completed.
+
+**What went wrong / noticed:**
+
+- The seed mailbox has no Hebrew sample email. Added a mixed Hebrew/English UI test to check automatic text direction without changing seed data.
+- A jsdom pointer click through d3-zoom did not provide the event view required by d3; graph selection is covered with keyboard activation in tests and was confirmed in the live browser.
+
+**Amy corrected:** <!-- Amy: fill in -->
+
 ### 5. Live check and documentation
 
 ## Where a person stepped in

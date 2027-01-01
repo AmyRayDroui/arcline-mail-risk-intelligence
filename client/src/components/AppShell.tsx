@@ -69,7 +69,7 @@ export function AppShell({ announcement, onOpenAddDialog, children }: AppShellPr
         {announcement}
       </div>
 
-      <main id="main-content" className={styles.main}>
+      <main id="main-content" className={styles.main} tabIndex={-1}>
         {children}
       </main>
     </>

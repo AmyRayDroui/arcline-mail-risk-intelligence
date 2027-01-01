@@ -334,4 +334,127 @@ describe('Mail Risk Intelligence UI', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
+
+  it('supports keyboard use for the skip link, inbox filters, and add-email dialog', async () => {
+    const list: EmailListResponse = {
+      emails: [
+        makeListItem({ id: 'E1', subject: 'Invoice #4471', level: 'high' }),
+        makeListItem({ id: 'E2', subject: 'Holiday schedule', level: 'none', tags: [] }),
+      ],
+      progress: { total: 2, pending: 0 },
+      engine: { provider: 'none', model: null, available: false, note: null },
+    };
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === '/api/emails') return jsonResponse(list);
+      if (url.startsWith('/api/emails/')) return jsonResponse(makeDetail());
+      return jsonResponse({ error: { code: 'NOT_FOUND', message: 'Not found.' } }, 404);
+    });
+
+    const user = userEvent.setup();
+    renderApp(['/']);
+    await screen.findByText('Invoice #4471');
+
+    const skipLink = screen.getByRole('link', { name: 'Skip to content' });
+    skipLink.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('main')).toHaveAttribute('tabindex', '-1');
+
+    const filter = screen.getByRole('button', { name: 'None 1' });
+    filter.focus();
+    await user.keyboard('{Enter}');
+    expect(filter).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Holiday schedule')).toBeInTheDocument();
+
+    const addButton = screen.getByRole('button', { name: 'Add email' });
+    addButton.focus();
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(addButton).toHaveFocus());
+  });
+
+  it('lets a keyboard user activate a margin note and focuses the email heading after load', async () => {
+    const list: EmailListResponse = {
+      emails: [makeListItem({ id: 'E1' })],
+      progress: { total: 1, pending: 0 },
+      engine: { provider: 'none', model: null, available: false, note: null },
+    };
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === '/api/emails') return jsonResponse(list);
+      if (url === '/api/emails/E1') return jsonResponse(makeDetail());
+      return jsonResponse({ error: { code: 'NOT_FOUND', message: 'Not found.' } }, 404);
+    });
+
+    const originalDescriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView');
+    const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      value: scrollIntoView,
+    });
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: vi.fn().mockReturnValue({ matches: true }),
+    });
+
+    try {
+      const user = userEvent.setup();
+      renderApp(['/emails/E1']);
+
+      const heading = await screen.findByRole('heading', { name: 'Invoice #NS-4471' });
+      await waitFor(() => expect(heading).toHaveFocus());
+      const note = screen.getByRole('button', { name: /Bank details have changed/ });
+      note.focus();
+      await user.keyboard('{Enter}');
+
+      expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto', block: 'center' });
+    } finally {
+      if (originalDescriptor) {
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalDescriptor);
+      } else {
+        Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+          configurable: true,
+          value: undefined,
+        });
+      }
+      if (originalMatchMedia) {
+        Object.defineProperty(window, 'matchMedia', originalMatchMedia);
+      } else {
+        Object.defineProperty(window, 'matchMedia', {
+          configurable: true,
+          value: undefined,
+        });
+      }
+    }
+  });
+
+  it('renders Hebrew and English email text with automatic reading direction', async () => {
+    const hebrewBody = 'שלום, החשבונית מבקשת תשלום עבור Invoice #NS-4471 לחשבון 044000037.';
+    const list: EmailListResponse = {
+      emails: [makeListItem({ id: 'E-hebrew', subject: 'Invoice #NS-4471' })],
+      progress: { total: 1, pending: 0 },
+      engine: { provider: 'none', model: null, available: false, note: null },
+    };
+    const hebrewDetail = makeDetail({
+      email: { ...makeDetail().email, id: 'E-hebrew', subject: 'Invoice #NS-4471', body: hebrewBody },
+      analysis: {
+        ...makeDetail().analysis!,
+        emailId: 'E-hebrew',
+        extraction: { ...makeDetail().analysis!.extraction, emailId: 'E-hebrew', notablePassages: [] },
+      },
+    });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url === '/api/emails') return jsonResponse(list);
+      if (url === '/api/emails/E-hebrew') return jsonResponse(hebrewDetail);
+      return jsonResponse({ error: { code: 'NOT_FOUND', message: 'Not found.' } }, 404);
+    });
+
+    renderApp(['/emails/E-hebrew']);
+
+    const text = await screen.findByText(hebrewBody);
+    expect(text.closest('p')).toHaveAttribute('dir', 'auto');
+  });
 });
