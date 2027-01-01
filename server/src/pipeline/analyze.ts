@@ -4,6 +4,7 @@ import type { LlmClient } from '../llm/client.ts';
 import { LlmError } from '../llm/client.ts';
 import { callStructured, StructuredCallError, type StructuredOptions } from '../llm/structured.ts';
 import { rulesAssess } from '../rules/assess.ts';
+import { cuesIn } from '../rules/cues.ts';
 import { rulesExtract } from '../rules/extract.ts';
 import { computeSignals } from '../signals/signals.ts';
 import { finalizeAssessment, finalizeExtraction } from './finalize.ts';
@@ -65,16 +66,17 @@ export const analyzeEmail = async (email: Email, deps: PipelineDeps): Promise<An
   const { extraction, warnings: warnA } = finalizeExtraction(a.draft, email, signals);
   a.run.warnings.push(...warnA, ...(promptA.truncated ? ['The email was too long; only the first part was analyzed'] : []));
 
-  const b = await assess(extraction, deps);
+  const injectionText = [email.subject ?? '', email.body, ...email.attachments.map((a) => a.extractedText)].join('\n');
+  const b = await assess(extraction, deps, cuesIn(injectionText).has('injection'));
   return {
     emailId: email.id, extraction, assessment: b.assessment, stages: [a.run, b.run],
     completedAt: (deps.now?.() ?? new Date()).toISOString(),
   };
 };
 
-const assess = async (extraction: Extraction, deps: PipelineDeps) => {
+const assess = async (extraction: Extraction, deps: PipelineDeps, injected: boolean) => {
   const { draft, run } = await runStage('risk', deps, RiskDraft, riskPrompt(extraction), () => rulesAssess(extraction, deps.companyName));
-  const { assessment, warnings } = finalizeAssessment(draft, extraction, deps.companyName);
+  const { assessment, warnings } = finalizeAssessment(draft, extraction, deps.companyName, injected);
   run.warnings.push(...warnings);
   return { assessment, run };
 };

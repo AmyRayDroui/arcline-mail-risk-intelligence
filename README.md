@@ -14,13 +14,13 @@ The detail view shows the verdict, the rationale and tags first, then the origin
 
 ## What is included
 
-- **Mailbox:** list with sender, subject, date and a colour-coded risk badge; search and filter by risk. Add a new email by pasting raw text or uploading a `.txt`, `.eml` or `.pdf` file. Duplicate emails are detected by hash and linked to the existing copy.
+- **Mailbox:** list with sender, subject, date and a colour-coded risk badge; search and filter by risk. Add a new email by pasting raw text or uploading a `.txt`, `.eml` or `.pdf` file. PDF attachments inside `.eml` files are also read. Duplicate emails are detected by hash and linked to the existing copy.
 - **Two-agent pipeline:** Agent A extracts facts, dates, amounts, accounts, asks and verbatim risky passages. Agent B sees only Agent A's output and produces the risk level, rationale, tags, entities and relationships.
-- **Safeguards in code:** quotes, amounts and accounts are checked against the original email; lookalike domains are flagged; the same entity gets the same key across emails; relationships are marked `stated`, `alleged` or `inferred`; code can raise a risk level but never lower it.
+- **Safeguards in code:** quotes, amounts and accounts are checked against the original email; lookalike domains are flagged; the full email and attachments are checked for instructions aimed at the AI, so that floor does not depend on the model tag; the same entity gets the same key across emails; relationships are marked `stated`, `alleged` or `inferred`; code can raise a risk level but never lower it.
 - **Persistence:** emails, analyses, entities and relationships are stored in SQLite. Results survive a restart and are not analyzed again.
 - **Interface:** inbox, email detail, add-email dialog, and a bonus interactive connections graph with pan, zoom, node selection, keyboard use, list view and dark mode. Usable down to a 360px viewport.
 - **Failure handling:** missing key, wrong key, timeout, rate limit, bad model output, bad file, duplicate email, server restart mid-analysis and server-down states all have visible messages and fallbacks.
-- **Tests and checks:** 132 tests across server and client; type check, production build, contrast check, rules evaluation and live-model evaluation.
+- **Tests and checks:** 135 tests across server and client; type check, production build, contrast check, rules evaluation and live-model evaluation.
 
 ## Run it
 
@@ -123,7 +123,7 @@ node docs/design/contrast.mjs
 npm run eval -- --rules
 ```
 
-The current suite has **15 test files and 132 tests**. It covers ingestion fixtures and edge cases, the repository and transaction order, queue behavior, LLM retries and repair, rules, API routes and errors, quote matching, graph layout and selection, keyboard use, state messages, hostile email text, dialog errors and server-down recovery.
+The current suite has **16 test files and 135 tests**. It covers ingestion fixtures and edge cases, PDF attachment text, the prompt-injection risk floor, the repository and transaction order, queue behavior, LLM retries and repair, rules, API routes and errors, quote matching, graph layout and selection, keyboard use, state messages, hostile email text, dialog errors and server-down recovery.
 
 ## Live model check
 
@@ -161,4 +161,4 @@ The full list with reasons is in [docs/DECISIONS.md](docs/DECISIONS.md). The mai
 
 ## Time spent
 
-2.5 hours.
+Estimated time spent: **2.5 hours**. Phase start and end times were not recorded, so this is an estimate.

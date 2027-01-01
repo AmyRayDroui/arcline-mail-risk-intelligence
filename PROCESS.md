@@ -8,7 +8,7 @@ Planning and building were split between two AI agents, with a person deciding i
 
 1. **Planning agent (Claude Opus 5.6).** Got the brief and the seed data. Wrote the specifications, the shared contracts, the pipeline with its tests, the design reference, and one prompt per building phase.
 2. **Building agent (Freebuff coding agent).** Gets one phase at a time. `AGENTS.md` lists the files it may not change and the proof it must give: the real output of the type check and the tests.
-3. **Amy** reviews each phase, corrects it, and decides.
+3. **Amy** set the direction, reviewed each phase, and decided what changed. The log records no code corrections from her in phases 1–5; her recorded interventions were the live-check key, documentation and diagram changes, the time estimate, and the review fixes in phase 6.
 
 Why this split: the parts where a mistake is expensive, such as contracts, prompts and failure handling, were settled and tested first. The parts that are quick to redo came later.
 
@@ -134,13 +134,36 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 - The first fresh-clone dev check was done before the final README, PROCESS and prompt changes; the clone was repeated after the final commit.
 - Filled the remaining documentation placeholders and opened a pull request for Phase 5.
 
+### 6. Review fixes
+
+**Date:** 1 January 2027
+
+**Prompt:** Fix PDF attachment extraction and the prompt-injection risk floor. Make the review role and the 2.5-hour time honest in PROCESS and README. Recapture the detail screenshot without the Freebuff badge. Remove the `as never` graph type cast.
+
+**Done without help:**
+
+- Changed `server/src/ingest/mail.ts` so PDF attachments inside `.eml` files use the existing `textFromPdf` extractor. A corrupt PDF attachment leaves its text empty instead of failing the whole email.
+- Changed `server/src/pipeline/analyze.ts` and `server/src/pipeline/finalize.ts` to check the raw subject, body and attachment text for the existing prompt-injection cue. The model path now gets at least medium risk and the `prompt-injection` tag even when the model leaves the tag out.
+- Changed `server/src/db/repo.ts` to type graph rows from `GraphNode` and remove the `as never` cast. Formatted the graph query for review.
+- Added `server/test/review-fixes.test.ts` (3 tests): PDF attachment text, prompt-injection floor when the model omits the tag, and prompt injection in attachment text.
+- Recaptured `docs/screenshots/detail.png` without the capture-tool badge.
+- Updated README and PROCESS with the honest review role, estimated time and the new checks.
+
+**What went wrong / noticed:**
+
+- The `.eml` PDF attachment gap was noticed in Phase 1 and left open. `fixtures/expected.json` had a text check for it, but the existing test only checked attachment filenames. The new test checks the extracted text.
+- On the normal model path, the prompt-injection floor used to depend on the model returning the tag. Only the rules fallback checked the text in code.
+- This work changed files under `server/src/pipeline/` that `AGENTS.md` marks protected. Amy asked for these fixes directly after a review.
+
 ## Where a person stepped in
 
 - Amy supplied the Groq key in `.env.local` for the live check.
 - Amy asked for a final gap check against the brief and for a pull request.
+- Amy corrected the documentation and presentation: she replaced a guessed 6-hour figure with a 2.5-hour estimate, asked for a README rewrite with screenshots and architecture diagrams, and rejected the first diagrams because arrows did not render, text overflowed and padding was bad.
+- After a review, Amy directed the code and documentation fixes in phase 6: PDF attachment extraction, the code-side prompt-injection floor, the `as never` type fix, an honest review role, a clean screenshot and the estimated time label.
 
 ## What I would do differently
 
-- Record phase start and end times as the work happens, so the time spent is measured rather than estimated.
+- Record phase start and end times as the work happens. The README time is an estimate because these were not recorded.
 - Put the key in `.env` from the start, since that is the file the server reads.
 - Run the live evaluation twice before writing the score, so the tag variation between identical calls is visible sooner.
