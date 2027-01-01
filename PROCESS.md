@@ -53,6 +53,26 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 ### 2. Queue and API
 
+**Date:** 1 January 2027
+
+**Prompt:** Implement Phase 2 (queue, Express API, server entrypoint, queue/API tests, and manual rules-only startup/restart check).
+
+**Done without help:**
+
+- Implemented `server/src/queue.ts` (`createQueue`) with single-flight processing, failure isolation (`failed` status with short message, queue continues), `gapMs` spacing only after runs with `engine === 'llm'` or `attempts > 0`, deduplicated `wake()`, and immediate sleep cancellation on `stop()`.
+- Implemented `server/src/app.ts` (`createApp`) with all routes from `docs/API.md`, `multer` memory storage with a 5 MB limit, Express 5 async error handling and `/{*path}` catch-all for `client/dist`, JSON 404 for unknown `/api` paths, and a single error handler returning the `ApiError` shape. Built the `queued` response item before calling `queue.wake()` so responses never race to `processing`.
+- Implemented `server/src/index.ts` resolving `DB_PATH` and `data/mock_mailbox_data.json` from `import.meta.url` relative to project root, seeding when empty, calling `requeueInterrupted()`, starting the queue, printing only the URL and active engine (never the key), and closing queue, server, and database cleanly on `SIGINT` and `SIGTERM`.
+- Added `server/test/queue.test.ts` (5 fake-timer tests) and `server/test/api.test.ts` (6 supertest tests covering all routes, every error code in `docs/API.md`, all fixtures in `fixtures/expected.json`, and unknown `/api` paths).
+- Verified with `npm run typecheck`, `npm test`, and a manual two-run `LLM_PROVIDER=none` startup/restart check confirming 10 emails processed to `degraded` with `pending: 0`, clean `SIGTERM` exit, and all 10 `completedAt` timestamps unchanged after restart.
+
+**What went wrong / noticed:**
+
+- In the sandboxed shell, tests binding loopback sockets (`llm-client.test.ts` and `api.test.ts`) failed with `EPERM` / `fetch failed`; re-running `npm test` outside the sandbox passed all 13 files (116 tests).
+- The first run of `api.test.ts` failed its `companyKey` assertion because the test email used an external sender, which does not make `rulesAssess` link to `organization:arcline`; updated the test email sender to a trusted domain (`s.pillai@arcline.com`).
+- Existing Phase 1 gaps noticed (left untouched to stay within Phase 2): `server/src/ingest/mail.ts` does not extract text from PDF attachments inside `.eml` files (`reminder_NS-4471.pdf` gets empty `extractedText`), and `server/src/ingest/pdf.ts` omits the filename/scan hint in its `NO_TEXT_FOUND` message (`app.ts` formats the upload error message per `docs/API.md` without modifying `pdf.ts`).
+
+**Amy corrected:** <!-- Amy: fill in -->
+
 ### 3. Inbox and email detail
 
 ### 4. Connections graph
