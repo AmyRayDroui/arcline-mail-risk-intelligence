@@ -32,7 +32,24 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 ### 1. Storage and ingestion
 
-<!-- The building agent writes the facts, Amy writes the corrections -->
+**Date:** 1 January 2027 (retroactively recorded from commit `1165545`)
+
+**Prompt:** Implement Phase 1 (SQLite database opening and repository, email/file ingestion, and tests).
+
+**Done without help:**
+
+- Implemented `server/src/db/open.ts` (`openDb`) to create the parent folder for file-backed DBs, enable `WAL` and `foreign_keys`, and run `server/src/db/schema.sql`.
+- Implemented `server/src/db/repo.ts` (`createRepo`) with `insertEmail`, `listEmails`, `getEmail`, `progress`, `nextQueued` (user-added before seed, newest first), `setStatus`, `requeueInterrupted`, transactional `saveAnalysis` (`done` when all stages used `llm`, otherwise `degraded`), and `graph` from `v_graph_nodes` and `v_graph_edges`.
+- Implemented `server/src/ingest/` (`errors.ts`, `index.ts`, `mail.ts`, `pdf.ts`) with `IngestError`, `ingestText`, `ingestFile` (`.txt`, `.eml`, `.pdf`), SHA-256 `contentHash` separated with `\u001f`, `newEmailId`, header-start guarding so body lines like `Note:` are preserved, `Sent:`/`Date:` raw-header parsing returning `null` for invalid dates, and `%PDF` + `unpdf` text extraction for bare PDFs.
+- Added `server/test/repo.test.ts` (3 tests: insert/read/dedup, queue priority and requeue, transactional `saveAnalysis` and seed graph) and `server/test/ingest.test.ts` (20 tests covering `fixtures/expected.json` plus header/date/hash/extension edge cases).
+
+**Known gaps from this commit (noticed during Phase 2):**
+
+- `server/src/ingest/mail.ts` only extracts `text/*` attachments inside `.eml` files, leaving PDF attachment `extractedText` empty (e.g., `reminder_NS-4471.pdf` in `mail-with-pdf-attachment.eml`).
+- `server/src/ingest/pdf.ts` throws `'The file has no readable text.'` without the filename or scan hint on corrupt/non-PDF inputs; `server/src/ingest/index.ts` lets `emailFromText` throw `'There is no readable text.'` before checking the filename for empty `.txt` uploads.
+- `server/test/ingest.test.ts` checks `from`, `subject`, `date`, `bodyContains`, and attachment filenames, but does not assert `bodyOrAttachmentContains` or the exact error wording from `docs/API.md`.
+
+**Amy corrected:** <!-- Amy: fill in -->
 
 ### 2. Queue and API
 
