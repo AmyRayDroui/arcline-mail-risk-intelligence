@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { EmailDetail, EmailListItem, EmailListResponse, ProcessingStatus } from '@mri/shared';
+import type { EmailDetail, EmailListItem, EmailListResponse, GraphResponse, ProcessingStatus } from '@mri/shared';
 import {
   addEmailFile,
   addEmailText,
   fetchEmailDetail,
   fetchEmails,
+  fetchGraph,
   reanalyzeEmail,
 } from './client.ts';
 
@@ -13,6 +14,10 @@ export const emailKeys = {
   all: ['emails'] as const,
   list: () => [...emailKeys.all, 'list'] as const,
   detail: (id: string) => [...emailKeys.all, 'detail', id] as const,
+};
+
+export const graphKeys = {
+  all: ['graph'] as const,
 };
 
 export function useEmailList() {
@@ -23,6 +28,15 @@ export function useEmailList() {
       const pending = query.state.data?.progress.pending ?? 0;
       return pending > 0 ? 2000 : false;
     },
+  });
+}
+
+export function useGraph() {
+  const emailListQuery = useEmailList();
+  return useQuery<GraphResponse>({
+    queryKey: graphKeys.all,
+    queryFn: fetchGraph,
+    refetchInterval: emailListQuery.data?.progress.pending ? 2000 : false,
   });
 }
 

@@ -1,4 +1,4 @@
-import { useMemo, useState, type RefObject } from 'react';
+import { useEffect, useMemo, useState, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ApiRequestError, isPendingStatus } from '../../api/client.ts';
 import { useEmailDetail, useReanalyzeEmail } from '../../api/queries.ts';
@@ -58,6 +58,12 @@ export function EmailDetailView({
 
   const activeQuotes = useMemo(() => new Set(activeNoteIndices), [activeNoteIndices]);
 
+  useEffect(() => {
+    if (isRouteHeading) headingRef.current?.focus();
+  }, [detailQuery.isPending, emailId, headingRef, isRouteHeading]);
+
+  const HeadingTag = isRouteHeading ? 'h1' : 'h2';
+
   if (!emailId) {
     return (
       <p className={styles.placeholder}>
@@ -76,6 +82,9 @@ export function EmailDetailView({
     return (
       <div className={styles.article} aria-busy="true">
         {backLink}
+        {isRouteHeading ? (
+          <h1 ref={headingRef} tabIndex={-1} className={styles.heading}>Loading email</h1>
+        ) : null}
         <p className={styles.placeholder}>Loading email…</p>
       </div>
     );
@@ -87,6 +96,9 @@ export function EmailDetailView({
     return (
       <div className={styles.article}>
         {backLink}
+        {isRouteHeading ? (
+          <h1 ref={headingRef} tabIndex={-1} className={styles.heading}>Email unavailable</h1>
+        ) : null}
         <StateMessage
           tone="error"
           role="alert"
@@ -129,7 +141,8 @@ export function EmailDetailView({
     const selector = `[id$="-${first}"]`;
     const element = document.querySelector<HTMLElement>(selector);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      element.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
       setActiveNoteIndices(indices);
     }
   };
@@ -139,7 +152,6 @@ export function EmailDetailView({
   };
 
   const subjectText = displaySubject(email.subject);
-  const HeadingTag = isRouteHeading ? 'h1' : 'h2';
 
   return (
     <article className={styles.article}>
