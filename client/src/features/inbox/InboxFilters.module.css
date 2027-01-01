@@ -1,0 +1,47 @@
+.filters {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding: var(--s3) var(--s4);
+  display: grid;
+  gap: var(--s2);
+  border-bottom: 1px solid var(--line);
+  z-index: 1;
+}
+
+.search {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.segButton {
+  min-height: calc(var(--s6) + var(--s1));
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--ink);
+  font-size: var(--text-s);
+  cursor: pointer;
+}
+
+.segButton:hover {
+  background: var(--surface-2);
+}
+
+.segButton[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}

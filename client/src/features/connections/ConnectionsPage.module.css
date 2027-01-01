@@ -1,0 +1,20 @@
+.page {
+  padding: var(--s5) var(--s6);
+  display: grid;
+  gap: var(--s3);
+}
+
+.heading {
+  font-size: var(--text-xl);
+  color: var(--ink);
+}
+
+.note {
+  color: var(--ink-2);
+}
+
+@media (max-width: 820px) {
+  .page {
+    padding: var(--s4);
+  }
+}

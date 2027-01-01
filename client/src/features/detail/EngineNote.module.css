@@ -1,0 +1,16 @@
+.engine {
+  margin-top: var(--s6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+  font-size: var(--text-s);
+  color: var(--ink-2);
+}
+
+.error {
+  color: var(--ink);
+  border-left: var(--s1) solid var(--high);
+  padding-left: var(--s3);
+  width: 100%;
+}

@@ -1,0 +1,23 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: var(--s4);
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+}
+
+.text {
+  color: var(--ink);
+  max-width: 60ch;
+}
+
+.err {
+  border-left: var(--s1) solid var(--high);
+  padding-left: var(--s3);
+}
+
+.warn {
+  border-left: var(--s1) solid var(--medium);
+  padding-left: var(--s3);
+}

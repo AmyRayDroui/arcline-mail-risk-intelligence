@@ -1,0 +1,76 @@
+.block {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+}
+
+.heading {
+  font-size: var(--text-m);
+  color: var(--ink);
+}
+
+.rels {
+  display: grid;
+}
+
+.relItem {
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.entityLink {
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.entityLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.assertion {
+  font-style: normal;
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}
+
+.groups {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s2);
+}
+
+.groupTitle {
+  font-size: var(--text-s);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin-top: var(--s1);
+}
+
+.chipLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s6);
+  font-size: var(--text-s);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  margin-top: var(--s2);
+}
+
+.empty {
+  color: var(--ink-2);
+  font-size: var(--text-s);
+}

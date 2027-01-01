@@ -75,6 +75,27 @@ Why this split: the parts where a mistake is expensive, such as contracts, promp
 
 ### 3. Inbox and email detail
 
+**Date:** 1 January 2027
+
+**Prompt:** Implement Phase 3 (API client, React Query hooks, app shell, inbox, email detail, add-email dialog, placeholder `/connections` page, visual checks at 1440px and 390px after each stage, and Testing Library tests with mocked `fetch`).
+
+**Done without help:**
+
+- Built `client/src/api/client.ts` (`ApiRequestError` with typed codes including `NETWORK` when `fetch` rejects) and `client/src/api/queries.ts` (`useEmailList` polling every 2 seconds only while `progress.pending > 0`, `useEmailDetail` invalidating when the email's status changes in the list, plus add-text, add-file, and reanalyze mutations).
+- Built shared helpers and components: `client/src/lib/format.ts`, `client/src/components/AppShell.tsx`, `RiskBadge.tsx`, `StateMessage.tsx`, and CSS Modules using only `client/src/styles/tokens.css`.
+- Built `client/src/features/inbox/` (`InboxFilters.tsx` with URL-backed `?q=&level=`, `InboxList.tsx` with skeleton loading state, `InboxPage.tsx`), `client/src/features/detail/` (`Verdict.tsx`, `AnnotatedText.tsx` using `splitByQuotes` with plain-text rendering only, `MarginNotes.tsx` with grouped note numbers and hover/focus/click linking, `FactList.tsx`, `ConnectionList.tsx`, `EngineNote.tsx`, `EmailDetailView.tsx`), `client/src/features/add-email/AddEmailDialog.tsx` (native `<dialog>`, paste, file picker, drag-and-drop, keeps input on error, handles `DUPLICATE` with "Open it"), and placeholder `client/src/features/connections/ConnectionsPage.tsx`.
+- Visually checked each stage at 1440px and 390px against `docs/design/screens/` using Orca's browser with the server running `LLM_PROVIDER=none`.
+- Added 6 Testing Library tests in `client/src/App.test.tsx` (filter and search, pending "Analyzing", degraded fallback reason, hostile email text with no HTML injected, dialog keeps input on error, server-down "Try again").
+- Verified `npm run typecheck`, `npm test` (13 files, 121 tests), and `npm run build` all pass.
+
+**What went wrong / noticed:**
+
+- In `EmailDetailView.tsx`, quote 1 on `E004` was the subject line rather than body/attachment text, so `MarginNotes` initially labeled it "Quote not matched verbatim". Added `email.subject` to the quote-matching sources and widened the note-number column so `1, 2, 3` stays on one line.
+- In `AddEmailDialog.tsx`, wrapping `<textarea>` inside `<label htmlFor=...>` caused `dom-accessibility-api` in jsdom to repeat the accessible name; moved `<textarea>` outside `<label>` as a sibling and switched the test query to `getByLabelText`.
+- `npm run test` in `client/src/App.test.tsx` needed a `HTMLDialogElement.prototype.showModal`/`close` polyfill in `client/src/test-setup.ts` for jsdom.
+
+**Amy corrected:** <!-- Amy: fill in -->
+
 ### 4. Connections graph
 
 ### 5. Live check and documentation
