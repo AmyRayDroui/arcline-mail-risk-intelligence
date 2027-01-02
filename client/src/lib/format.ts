@@ -1,4 +1,4 @@
-import type { Analysis, Signal } from '@mri/shared';
+import type { Analysis, Email, Signal } from '@mri/shared';
 
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = [
@@ -26,6 +26,15 @@ export function formatDetailDate(iso: string | null): string {
   const hours = String(date.getUTCHours()).padStart(2, '0');
   const minutes = String(date.getUTCMinutes()).padStart(2, '0');
   return `${day} ${month} ${year}, ${hours}:${minutes} UTC`;
+}
+
+export function evidenceSource(email: Email, quote: string): string {
+  const q = quote.trim();
+  if (q && email.subject?.includes(q)) return 'Subject';
+  if (q && email.body.includes(q)) return 'Email body';
+  const attachment = email.attachments.find((a) => q && a.extractedText.includes(q));
+  if (attachment) return `Attachment: ${attachment.filename}`;
+  return 'Not found in the email text';
 }
 
 export function raisedReason(analysis: Analysis): string | null {

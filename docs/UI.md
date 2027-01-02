@@ -27,7 +27,7 @@ The browser's back button must work everywhere. Search and filter live in the UR
 | `RiskBadge` | Three bars and a word. While pending: the word "Analyzing", no bars |
 | `InboxList` | Sender, date, subject (two lines at most), badge. Rows are links. The current row has `aria-current="true"` |
 | `InboxFilters` | Search in sender and subject; level buttons with counts and `aria-pressed` |
-| `Verdict` | Level, rationale, tags. If `raisedFrom` is set: "The model rated this low. It was raised because the sender's domain imitates arcline.com." Take the reason from `signals` or the tags |
+| `Verdict` | Level, rationale, tags. If `raisedFrom` is set: "The model rated this low. It was raised because the sender's domain imitates arcline.com." Take the reason from `signals` or the tags. Next to the rationale, list each stored `assessment.evidence` quote with its source: "Subject", "Email body", or "Attachment: filename" |
 | `AnnotatedText` | Highlights `notablePassages`. Use `splitByQuotes` from `client/src/lib/quotes.ts` (done, tested). A quote that is not found is still listed in the notes |
 | `MarginNotes` | Notes with the same reason share one line ("1, 2"). Hover or focus on a note outlines its highlight. Click scrolls to it |
 | `FactList` | `meaning` and `value`. Then the asks, with deadlines |
