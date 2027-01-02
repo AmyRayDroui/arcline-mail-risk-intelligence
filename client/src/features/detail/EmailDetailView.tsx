@@ -201,7 +201,7 @@ export function EmailDetailView({
         </div>
       ) : null}
 
-      {analysis ? <Verdict analysis={analysis} /> : null}
+      {analysis ? <Verdict analysis={analysis} email={email} /> : null}
 
       {degraded && analysis ? (
         <div className={styles.stateBox}>

@@ -82,7 +82,7 @@ export const entityFromAddress = (raw: string): Entity => {
   return { key: `${type}:${address}`, type, name: name || address, detail: address };
 };
 
-export const finalizeAssessment = (draft: RiskDraft, extraction: Extraction, companyName: string) => {
+export const finalizeAssessment = (draft: RiskDraft, extraction: Extraction, companyName: string, injected = false) => {
   const warnings: string[] = [];
   const has = (code: Signal['code']) => extraction.signals.some((s) => s.code === code);
   const entities = new Map<string, Entity>();
@@ -147,11 +147,13 @@ export const finalizeAssessment = (draft: RiskDraft, extraction: Extraction, com
   }
 
   // Code may raise the level when it has hard proof. It never lowers it.
-  const injected = draft.risk.tags.includes('prompt-injection');
-  const floor: RiskLevel = senderIsFake || has('lookalike_link_domain') || injected ? 'medium' : 'none';
+  // The raw email was checked in code, so a tag missed by the model cannot drop the floor.
+  const injectionRisk = injected || draft.risk.tags.includes('prompt-injection');
+  const floor: RiskLevel = senderIsFake || has('lookalike_link_domain') || injectionRisk ? 'medium' : 'none';
   const level = higher(draft.risk.level, floor);
   const tags = new Set(draft.risk.tags);
   if (senderIsFake || has('lookalike_link_domain')) tags.add('lookalike-domain');
+  if (injectionRisk) tags.add('prompt-injection');
 
   const evidence = draft.risk.evidence.filter((q) =>
     extraction.notablePassages.some((p) => contains(p.quote, q) || contains(q, p.quote)) || extraction.facts.some((f) => contains(q, f.value))
